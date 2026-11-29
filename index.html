@@ -842,6 +842,18 @@ h1,h2,h3,.gsub,.acc-t,.gf-t{text-wrap:balance}
 .helper:not(.pending) .go{align-self:flex-start;padding:7px 16px;margin-top:auto;border-radius:999px;background:var(--fill);color:#fff}
 .helper:not(.pending):hover .go{filter:brightness(1.1)}
 .helper.pending .ic{width:48px;height:48px;display:grid;place-items:center;font-size:26px;opacity:.75}
+/* 小幫手卡片：精簡，一屏看到八張 */
+#p-helpers .helpers{margin-top:18px;gap:12px}
+#p-helpers .center-title h2{font-size:clamp(21px,2.6vw,26px);padding-bottom:8px}
+#p-helpers .center-title p{margin-top:8px;font-size:var(--fs-meta)}
+#p-helpers .helper{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"ic name" "d d" "go go";align-items:center;gap:6px 12px;padding:14px 16px;border-radius:14px}
+#p-helpers .helper .t{display:none}
+#p-helpers .helper .ic{grid-area:ic;width:40px;height:40px;border-radius:12px;font-size:21px;display:grid;place-items:center}
+#p-helpers .helper .name{grid-area:name;font-size:18px;letter-spacing:.03em}
+#p-helpers .helper .d{grid-area:d;font-size:13.5px;line-height:1.6}
+#p-helpers .helper .go{grid-area:go;justify-self:start;margin-top:2px;font-size:13px;padding:5px 14px}
+#p-helpers .helper.pending .go{padding:6px 0 0;border-top:1px dashed var(--line);justify-self:stretch}
+#p-helpers .helper:hover{transform:translateY(-3px)}
 /* Quick chips */
 .quick{margin-top:22px;display:flex;flex-direction:column;align-items:center;gap:10px}
 .quick-h{font-size:14px;font-weight:700;color:var(--primary);letter-spacing:.06em}
