@@ -899,6 +899,20 @@ h1,h2,h3,.gsub,.acc-t,.gf-t{text-wrap:balance}
 #p-home .qchip{padding:5px 12px;font-size:13.5px}
 #p-home > .pager{display:none}
 #p-home .qchip.off{display:none}
+/* 八大素養卡：精簡，一屏看全貌 */
+#p-skills .skills{gap:10px}
+#p-skills .skill{position:relative;padding:12px 14px 34px;gap:8px}
+#p-skills .skill .hd{flex-direction:row;align-items:center;flex-wrap:nowrap;gap:6px;font-size:16px;white-space:nowrap}
+#p-skills .skill .hd .pill{margin-left:auto;font-size:11px;padding:1px 7px;flex:none}
+#p-skills .skill .chips{display:flex;flex-wrap:wrap;gap:4px;margin:0;padding:0}
+#p-skills .skill .chips li{font-size:12.5px;padding:1px 8px;margin:0}
+#p-skills .sk-more{margin:0;padding:0}
+#p-skills .sk-more summary{position:absolute;bottom:9px;right:12px;font-size:12.5px}
+#p-skills .sk-more p{margin:2px 0 2px;font-size:var(--fs-meta);line-height:1.6}
+#p-skills .lede{margin-bottom:14px}
+#p-skills .card.intro{padding-top:26px}
+#p-skills .accs{margin-top:16px}
+@media (max-width:1250px){#p-skills .skill .hd{font-size:15px;white-space:normal;flex-wrap:wrap;row-gap:2px}}
 /* Quick chips */
 .quick{margin-top:22px;display:flex;flex-direction:column;align-items:center;gap:10px}
 .quick-h{font-size:14px;font-weight:700;color:var(--primary);letter-spacing:.06em}
