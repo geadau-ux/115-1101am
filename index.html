@@ -913,6 +913,81 @@ h1,h2,h3,.gsub,.acc-t,.gf-t{text-wrap:balance}
 #p-skills .card.intro{padding-top:26px}
 #p-skills .accs{margin-top:16px}
 @media (max-width:1250px){#p-skills .skill .hd{font-size:15px;white-space:normal;flex-wrap:wrap;row-gap:2px}}
+/* ===== 各頁「一屏看全貌」壓縮 ===== */
+.card.guide,.card.design{padding-top:26px}
+#p-guide .sec-title,#p-design .sec-title{margin:0}
+.gsub{margin:20px 0 10px}
+.gsub-q{margin:-4px 0 12px}
+.roadmap{margin-top:12px;padding:10px 14px}
+.rm-flow{margin-top:6px;gap:5px}
+.rm{font-size:12.5px;padding:3px 9px}
+.rm-loop{padding:5px 8px;gap:4px}
+.rm-lt{font-size:11.5px}
+/* 3-1 素材 */
+#z-mats .mats{gap:10px}
+#z-mats .mats > div{padding:12px 14px}
+#z-mats .mats span{font-size:22px}
+#z-mats .focus-tip{margin-top:10px;padding:10px 14px}
+/* 3-2 輸入方式 */
+.pick{padding:8px 14px;margin-bottom:10px}
+.pick-q{display:inline;font-size:var(--fs-body)}
+.pick-a{display:inline-flex!important;margin:0 0 0 8px!important;vertical-align:middle}
+.pk{padding:2px 10px;font-size:13.5px}
+.pick-n{margin-top:4px!important}
+.modes{gap:10px}
+.mode{padding:14px 14px 50px;gap:8px}
+.sit{margin:-14px -14px 2px;padding:7px 14px;font-size:var(--fs-body)}
+.mode-h .mk{width:28px;height:28px;font-size:14px}
+.mode-h b{font-size:16px}
+.gain{padding:4px 8px}
+.io{gap:5px}
+.io-l{display:none}
+.bubble{padding:6px 11px;font-size:13.5px}
+.reply{padding:7px;gap:4px}
+.rh{display:none}
+.rp{padding:4px 8px}
+.rp .ri{font-size:15px}
+.rp b{font-size:13.5px}
+.mode .zoom-btn{width:34px;height:34px;right:10px;bottom:10px}
+/* 4-1 三階段 */
+.stages{gap:28px}
+.stage{padding:14px 16px}
+/* 4-2 */
+.s4-lead{padding:10px 14px!important;margin-bottom:4px!important}
+.an-h{margin:14px 0 6px}
+.where-badge{padding:6px 12px;margin-bottom:8px}
+.w4-mock{height:92px}
+/* 設計原理：三原則並排，原文收合 */
+.prin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pr{grid-template-columns:1fr;padding:14px;gap:8px;border-left-width:1px;border-top:5px solid var(--pc)}
+.pr-l .pi{font-size:22px}
+.pr-l b{font-size:var(--fs-l4)}
+.pr-l p{font-size:var(--fs-meta);line-height:1.7}
+details.pr-r summary{cursor:pointer;list-style:none;font-size:13px;font-weight:700;color:var(--secondary)}
+details.pr-r summary::-webkit-details-marker{display:none}
+details.pr-r[open] summary{margin-bottom:6px}
+details.pr-r{display:block}
+details.pr-r .qt{margin-top:6px}
+.dz-h{margin:18px 0 10px}
+.qt.big{margin-top:12px;padding:10px 16px}
+@media (max-width:860px){.prin{grid-template-columns:1fr}}
+#z-mats .mats > div{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"i t" "p p";align-items:center;gap:4px 8px}
+#z-mats .mats > div > span{grid-area:i}
+#z-mats .mats > div > b{grid-area:t}
+#z-mats .mats > div > p{grid-area:p;margin:0}
+.reply{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.reply .rp-tag{grid-column:1/-1}
+.reply .rp.tall{grid-column:1/-1}
+.reply .rp{grid-template-columns:auto 1fr}
+.reply .rp .rs{display:none}
+.reply .rp b{white-space:nowrap}
+.pr-l{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:8px}
+.pr-l > *:not(.pi):not(b){grid-column:1/-1}
+/* 八大素養卡：加重色塊，與小幫手卡一致 */
+#p-skills .skill{background:linear-gradient(180deg,color-mix(in srgb,var(--fill) 11%,var(--surface)),var(--surface) 85%);border:1.5px solid color-mix(in srgb,var(--fill) 38%,var(--line));border-top:5px solid var(--fill);box-shadow:0 6px 16px -12px rgba(0,0,0,.3)}
+#p-skills .skill .hd{color:color-mix(in srgb,var(--fill) 62%,var(--text))}
+#p-skills .skill .chips li{background:color-mix(in srgb,var(--fill) 8%,var(--surface));border-color:color-mix(in srgb,var(--fill) 30%,var(--line));color:var(--text)}
+#p-skills .sk-more summary{color:color-mix(in srgb,var(--fill) 70%,var(--text))}
 /* Quick chips */
 .quick{margin-top:22px;display:flex;flex-direction:column;align-items:center;gap:10px}
 .quick-h{font-size:14px;font-weight:700;color:var(--primary);letter-spacing:.06em}
@@ -1212,7 +1287,7 @@ footer .wrap{max-width:1080px}
     <h2 class="sec-title" id="guide-title"><span class="sec-icon">📚</span><span><span class="ph">輸入素材、選擇方式，</span><span class="ph">一步一步往下追問</span></span></h2>
 
     <div class="roadmap" aria-label="一次完整的對話">
-      <div class="rm-h">🗺️ 一次完整的對話長這樣<small>點任一格，跳到對應步驟</small></div>
+      <div class="rm-h">🗺️ 一次完整的對話<small>步驟 3、4 對應首頁四步驟；點任一格可跳轉</small></div>
       <div class="rm-flow">
         <div class="rm-loop rm-g3"><span class="rm-lt">步驟 3：輸入素材提問</span>
           <div class="rm-lr"><button type="button" class="rm n1" data-subgo="s1">3-1 📥 準備素材</button><span class="rm-a">→</span><button type="button" class="rm n2" data-subgo="s2">3-2 🔀 選擇輸入方式</button></div>
@@ -1222,7 +1297,6 @@ footer .wrap{max-width:1080px}
         </div><span class="rm-a">→</span>
         <span class="rm end">🏫 回到課堂</span>
       </div>
-      <p class="rm-note">步驟 3、4 對應首頁的四步驟。4-1、4-2 是一個循環：每看完一段回覆，就調整追問方向、進入下一個階段，直到第三階段完成。</p>
     </div>
     <div class="subtabs stepper" role="tablist" aria-label="四個步驟">
       <button type="button" role="tab" class="subtab" id="st-s1" aria-controls="sp-s1" data-sub="s1"><span class="sg" aria-hidden="true">📥</span><span class="st-t"><small>步驟 3-1</small><b>準備素材</b><em>想問什麼、帶什麼來</em></span></button>
@@ -1483,36 +1557,32 @@ footer .wrap{max-width:1080px}
   <section class="card design" aria-labelledby="design-title">
     <h2 class="sec-title" id="design-title"><span class="sec-icon">⚙️</span>不給標準答案，給你下一步的線索</h2>
     <h3 class="dz-h"><span aria-hidden="true">🌱</span>陪伴方式與三個原則</h3>
-    <p class="lead">每位小幫手聚焦一項思考素養（目前開放 5 項，另外 3 項整理中）。你輸入不同的素材、用不同的方式提問，它會依你所在的階段，<strong>一步一步提供線索</strong>，並把「下一步要問什麼」交回你手上。你負責評估與選擇，思考留在自己腦中，<strong>不會大腦外包</strong>。</p>
-    <p class="lead">小幫手在系統設定裡的定位，是「<mark class="hl">防止教師將思考外包、避免『假精通』的守門員</mark>」；這也呼應 JDM 計畫的關鍵策略：<strong>精進教師的提問</strong>。下面三個原則，都附上設定與文獻中的原文。</p>
+    <p class="lead">每位小幫手聚焦一項思考素養（目前開放 5 項，另外 3 項整理中），定位是「<mark class="hl">防止教師將思考外包、避免『假精通』的守門員</mark>」：<strong>一步一步提供線索</strong>，把「下一步要問什麼」交回你手上。三個原則都附上設定與文獻原文。</p>
     <div class="prin">
       <div class="pr p1">
         <div class="pr-l"><span class="pi">🚫</span><b>不直接給答案</b><p>不給現成答案，改用<mark class="hl">波利亞解題策略、提問引導、拆解步驟</mark>，陪你把問題想清楚。答案由你推出來，才真正是你的。</p>
           <div class="polya" aria-label="波利亞解題四階段"><span>了解問題</span><i>→</i><span>擬定計畫</span><i>→</i><span>執行計畫</span><i>→</i><span>回顧解答</span></div>
           <small class="pr-s">波利亞（George Pólya）《How to Solve It》的解題四階段</small>
         </div>
-        <div class="pr-r">
+        <details class="pr-r"><summary>📜 看設定與文獻原文</summary>
           <blockquote class="qt"><p>遇到數學或教學難題時，優先運用波利亞（George Pólya）解題策略、提問引導法或拆解步驟法，讓教師自己推演與判斷。</p><cite>—— 小幫手系統設定</cite></blockquote>
-          <blockquote class="qt"><p>像親切、穩重的資深前輩，多給予肯定與鼓勵，但對數學概念與邏輯推論保持嚴謹。</p><cite>—— 小幫手系統設定</cite></blockquote>
-        </div>
+          <blockquote class="qt"><p>像親切、穩重的資深前輩，多給予肯定與鼓勵，但對數學概念與邏輯推論保持嚴謹。</p><cite>—— 小幫手系統設定</cite></blockquote></details>
       </div>
       <div class="pr p2">
         <div class="pr-l"><span class="pi">➡️</span><b>每段回覆都附「下一步提示詞」</b><p>依你前面的選擇，先在提示詞的引號裡填好建議，你<mark class="hl">檢視修改後再送出</mark>，一步一步往下想。每次只處理一件事，回答才會深入。</p></div>
-        <div class="pr-r">
+        <details class="pr-r"><summary>📜 看設定與文獻原文</summary>
           <blockquote class="qt"><p>使用者是循序往下走的，提示詞中的【某】必須根據上一階段的脈絡、年級、單元與核心概念，直接幫使用者填妥具體內容，不可留白。</p><cite>—— 小幫手系統設定</cite></blockquote>
           <blockquote class="qt"><p>送出前可依您的教學現場狀況微調提示詞中的內容，避免思考外包。</p><cite>—— 小幫手系統設定</cite></blockquote>
-          <blockquote class="qt"><p>每次回覆請聚焦在教師當下提出的單一概念、提問或觀點，避免一次鋪陳過多發散內容。</p><cite>—— 小幫手系統設定（單一焦點原則）</cite></blockquote>
-        </div>
+          <blockquote class="qt"><p>每次回覆請聚焦在教師當下提出的單一概念、提問或觀點，避免一次鋪陳過多發散內容。</p><cite>—— 小幫手系統設定（單一焦點原則）</cite></blockquote></details>
       </div>
       <div class="pr p3">
         <div class="pr-l"><span class="pi">✅</span><b>老師評估與選擇，專業做主</b><p>大量提問靈感任你挑選，<mark class="hl">減輕設計提問的壓力</mark>。但 AI 不認識你的學生：哪些提問適合這個班、怎麼依<mark class="hl">學生的程度與學習差異</mark>調整，仍要靠<mark class="hl">老師的專業判斷</mark>。判斷權始終留在老師手上。</p>
           <div class="jdm" aria-label="JDM 進階奠基式素養教學原則"><span>激發思考</span><span>診斷學習</span><span>情緒分享</span><span>語言演化</span></div>
           <small class="pr-s">JDM 進階奠基式素養教學原則</small>
         </div>
-        <div class="pr-r">
+        <details class="pr-r"><summary>📜 看設定與文獻原文</summary>
           <blockquote class="qt"><p>每個層次各提供 5 則提問靈感，採簡潔條列呈現，讓教師可評估與選擇以減輕設計壓力。</p><cite>—— 小幫手系統設定</cite></blockquote>
-          <blockquote class="qt para"><p>關鍵策略是精進教師的提問（遠近 × 閉開的 2×2 提問架構），用最少的調整，更有效地促進學生的素養表現。</p><cite>—— 整理自 林福來〈二十一世紀技能：數學素養教學與評量的指標〉</cite></blockquote>
-        </div>
+          <blockquote class="qt para"><p>關鍵策略是精進教師的提問（遠近 × 閉開的 2×2 提問架構），用最少的調整，更有效地促進學生的素養表現。</p><cite>—— 整理自 林福來〈二十一世紀技能：數學素養教學與評量的指標〉</cite></blockquote></details>
       </div>
     </div>
     <blockquote class="qt big"><p>讓學生「有趣，有感，有自己想法，有機會表達，遇到問題習慣用數學角度去看，用數學跟世界互動」。</p><cite>—— 林福來〈二十一世紀技能：數學素養教學與評量的指標〉</cite></blockquote>
