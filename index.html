@@ -988,6 +988,52 @@ details.pr-r .qt{margin-top:6px}
 #p-skills .skill .hd{color:color-mix(in srgb,var(--fill) 62%,var(--text))}
 #p-skills .skill .chips li{background:color-mix(in srgb,var(--fill) 8%,var(--surface));border-color:color-mix(in srgb,var(--fill) 30%,var(--line));color:var(--text)}
 #p-skills .sk-more summary{color:color-mix(in srgb,var(--fill) 70%,var(--text))}
+.rm.pre{--rc:var(--muted);background:var(--surface);border-style:dashed;color:var(--muted);font-weight:600}
+.rm.pre b{color:var(--text);margin-right:2px}
+.rm.pre:hover{color:var(--primary);border-color:var(--primary)}
+.next-key{margin:8px 0 0;padding-top:8px;border-top:1px dashed var(--line);text-align:center;font-size:var(--fs-body);color:var(--text);line-height:1.8}
+.next-key .txt-link{margin-left:6px;white-space:nowrap}
+.qk-title{margin:0 0 10px;text-align:center;font-size:var(--fs-l2);font-weight:800;color:var(--primary);letter-spacing:.03em}
+#p-home .home-quick .quick-h{display:block;text-align:center;margin-bottom:8px;font-size:var(--fs-meta);color:var(--muted);font-weight:600}
+#p-home .card.home{padding-bottom:16px}
+#p-home .why-link{margin-top:8px}
+#p-home .home-quick{padding:20px 40px 16px;text-align:left;border-radius:20px;box-shadow:var(--shadow)}
+#p-home .qk-title{text-align:left;margin:0;font-size:var(--fs-l1);font-weight:700;color:var(--text)}
+#p-home .qk-lede{margin:6px 0 12px}
+#p-home .qk-lede .ph{display:inline-block}
+#p-home .home-quick .qchips{justify-content:flex-start}
+#p-home .next-key{text-align:left;border-top:0;padding-top:0;margin-top:10px}
+#p-home .big{color:var(--text)}
+@media (max-width:760px){#p-home .home-quick{padding:18px 20px 14px}}
+#p-home .home-quick .qk-title{text-align:left;font-size:var(--fs-l1);line-height:1.35}
+#p-home .home-quick .qk-lede{text-align:left;font-size:var(--fs-lead);color:var(--text)}
+#p-home .home-quick .qk-lede,#p-home .home-quick .next-key{margin:4px 0 10px}
+#p-home .home-quick .next-key{margin:10px 0 0;font-size:var(--fs-body)}
+#p-home .home-quick{padding:18px 40px 16px}
+#p-home .card.home{padding-top:20px;padding-bottom:14px}
+#p-home .flow{margin-top:12px}
+#p-home .flow-card{padding:24px 12px 10px;gap:2px}
+#p-home .flow-card .fc-ic{width:36px;height:36px;font-size:19px}
+#p-home .why-link{margin-top:6px}
+#p-home .home-quick{align-items:stretch;gap:0}
+#p-home .home-quick .qchips{display:flex}
+/* 輸入與追問：只留一排導覽（頁內步驟），頁間按鈕併入首尾 */
+#p-guide > .pager{display:none}
+.stepnav .sp-page{border-style:dashed}
+.stepnav .sp-next.sp-page{background:var(--surface);color:var(--primary);border:1.5px dashed var(--primary)}
+.stepnav .sp-next.sp-page:hover{background:var(--surface-2)}
+.stepnav .sp-loop{background:color-mix(in srgb,var(--c3) 12%,var(--surface));border-color:color-mix(in srgb,var(--c3) 50%,var(--line));color:color-mix(in srgb,var(--c3) 75%,var(--text))}
+#sp-s1 > .focus-tip{margin:0 0 12px}
+#sp-s1 > .info-fold{margin:0 0 16px}
+#z-mats .mats > div{align-content:start}
+.srcs{display:flex;flex-direction:column;gap:6px}
+.src-row{display:flex;flex-direction:column;gap:4px;padding:7px 9px;border-radius:10px;background:var(--surface);border:1px solid var(--line)}
+.src-row.pre{border-color:color-mix(in srgb,var(--c3) 45%,var(--line));background:color-mix(in srgb,var(--c3) 6%,var(--surface))}
+.src-h{font-size:13px;font-weight:800;color:var(--text)}
+.src-l{display:flex;flex-wrap:wrap;gap:4px}
+.src-l i{font-style:normal;font-size:12.5px;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--mc) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--mc) 30%,var(--line))}
+.src-n{font-size:12.5px;line-height:1.6;color:var(--text)}
+.mode .io-or{text-align:right}
 /* Quick chips */
 .quick{margin-top:22px;display:flex;flex-direction:column;align-items:center;gap:10px}
 .quick-h{font-size:14px;font-weight:700;color:var(--primary);letter-spacing:.06em}
@@ -1206,7 +1252,8 @@ footer .wrap{max-width:1080px}
     <p class="why-link">💡 想知道小幫手為什麼不直接給答案、背後怎麼設計？<button type="button" class="txt-link" data-go="design">看 ⚙️ 設計原理 →</button></p>
   </section>
   <section class="quick home-quick" aria-label="快速開啟小幫手">
-    <span class="quick-h">⚡ 已經會用了？直接開啟</span>
+    <h2 class="big qk-title">從「開啟小幫手」開始今天的共備</h2>
+    <p class="lede qk-lede"><span class="ph">已經認識八大思考素養？</span><span class="ph">點一項素養開啟小幫手，</span><span class="ph">直接進入最關鍵的<b>步驟 3、4</b>。</span></p>
       <div class="qchips">
         <a class="qchip f2" href="https://notebook.google.com/notebook/8be63ed8-8669-4a4c-8f4a-5effa9eb757d" target="_blank" rel="noopener">🔍 批判性思考 <span aria-hidden="true">↗</span></a>
         <a class="qchip f3" href="https://notebook.google.com/notebook/e5496eef-1f5c-4214-b67c-b94b50592ffb" target="_blank" rel="noopener">💡 創造力 <span aria-hidden="true">↗</span></a>
@@ -1218,6 +1265,7 @@ footer .wrap{max-width:1080px}
         <a class="qchip f4" href="https://notebook.google.com/notebook/43638b02-4f13-4174-b78f-2b5a41831191" target="_blank" rel="noopener">🪞 反思 <span aria-hidden="true">↗</span></a>
       </div>
 
+    <p class="next-key">👉 開啟後：<mark class="hl">輸入素材提問</mark> → <mark class="hl">調整追問方向</mark>，達到<strong>精進提問、思考不外包</strong>的目的。<button type="button" class="txt-link" data-go="guide">看 📚 輸入與追問 →</button></p>
   </section>
     <nav class="pager"><button type="button" class="next" data-go="skills">下一頁：📖 認識八大素養 →</button></nav>
   </div>
@@ -1225,7 +1273,7 @@ footer .wrap{max-width:1080px}
   <div class="panel" id="p-skills" role="tabpanel" aria-labelledby="t-skills" hidden>
   <section class="card intro" aria-labelledby="skills-title">
     <h2 class="sec-title" id="skills-title"><span class="sec-icon">📖</span>八大思考素養與思考技能元素</h2>
-    <p class="lede">數學領域中央輔導團與「就是要學好數學（JDM）」計畫，將 <strong>21 世紀技能</strong>定調為數學素養教學與評量的指標。每項素養各有三個思考技能元素，也就是小幫手第一階段的三種提問層次。點「看定義」可展開說明。</p>
+    <p class="lede">數學領域中央輔導團與「就是要學好數學（JDM）」計畫，將 <strong>21 世紀技能</strong>定調為數學素養教學與評量的指標。每項素養各有三個思考技能元素，也就是小幫手第一階段提問靈感的三個面向（彼此並列，沒有高低之分）。點「看定義」可展開說明。</p>
     <div class="skills">
       <div class="skill f2"><div class="hd">🔍 批判性思考<span class="pill on">可使用</span></div><ul class="chips"><li>察覺矛盾</li><li>說理反駁</li><li>判斷有效性</li></ul><details class="sk-more"><summary>看定義</summary><p>在情境中形成數學問題、運用知識與詮釋結果時，察覺、說理並判斷數學資訊的邏輯性與有效性。</p><div class="by">楊凱琳 教授</div></details></div>
       <div class="skill f3"><div class="hd">💡 創造力<span class="pill on">可使用</span></div><ul class="chips"><li>流暢性</li><li>變通性</li><li>獨創性</li></ul><details class="sk-more"><summary>看定義</summary><p>產生新數學思考、過程、結果的能力，例如新解法、新定義。「新」是針對學生個人而言。</p><div class="by">謝豐瑞 教授</div></details></div>
@@ -1287,12 +1335,14 @@ footer .wrap{max-width:1080px}
     <h2 class="sec-title" id="guide-title"><span class="sec-icon">📚</span><span><span class="ph">輸入素材、選擇方式，</span><span class="ph">一步一步往下追問</span></span></h2>
 
     <div class="roadmap" aria-label="一次完整的對話">
-      <div class="rm-h">🗺️ 一次完整的對話<small>步驟 3、4 對應首頁四步驟；點任一格可跳轉</small></div>
+      <div class="rm-h">🗺️ 四個步驟的全貌<small>本頁說明步驟 3、4；步驟 1、2 在前面的分頁，點任一格可跳轉</small></div>
       <div class="rm-flow">
+        <button type="button" class="rm pre" data-go="skills"><b>步驟 1</b> 📖 認識八大素養</button><span class="rm-a">→</span>
+        <button type="button" class="rm pre" data-go="helpers"><b>步驟 2</b> 🚀 開啟小幫手</button><span class="rm-a">→</span>
         <div class="rm-loop rm-g3"><span class="rm-lt">步驟 3：輸入素材提問</span>
           <div class="rm-lr"><button type="button" class="rm n1" data-subgo="s1">3-1 📥 準備素材</button><span class="rm-a">→</span><button type="button" class="rm n2" data-subgo="s2">3-2 🔀 選擇輸入方式</button></div>
         </div><span class="rm-a">→</span>
-        <div class="rm-loop"><span class="rm-lt">🔁 步驟 4：調整追問方向（重複三次：第一 → 第二 → 第三階段）</span>
+        <div class="rm-loop"><span class="rm-lt">🔁 步驟 4：調整追問方向（重複三個階段）</span>
           <div class="rm-lr"><button type="button" class="rm n3" data-subgo="s3">4-1 🪜 看懂三個階段</button><span class="rm-a">⇄</span><button type="button" class="rm n4" data-subgo="s4">4-2 🎚️ 調整追問方向</button></div>
         </div><span class="rm-a">→</span>
         <span class="rm end">🏫 回到課堂</span>
@@ -1306,17 +1356,8 @@ footer .wrap{max-width:1080px}
     </div>
     <div class="subpanel" id="sp-s1" role="tabpanel" aria-labelledby="st-s1">
     <h3 class="gsub"><span class="gnum gicon" aria-hidden="true">📥</span><span class="g-step">步驟 3-1</span>準備素材<button type="button" class="zoom-btn inline" data-zoom="mats" aria-label="放大「準備素材」" title="放大內容"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button></h3>
-    <p class="gsub-q">你可以輸入哪些素材？範圍越小，回答越深入。</p>
-    <div id="z-mats">
-      <div class="focus-scale" aria-hidden="true"><span>🎯 範圍小・回答聚焦深入</span><i></i><span>範圍大・回答容易分散 🌫️</span></div>
-      <div class="mats">
-        <div><span>💭</span><b>你自己的想法</b><p>寫下你對某個概念或教法的理解，讓它幫你檢驗。</p></div>
-        <div><span>🧮</span><b>一道題目、學生作答</b><p>找出題目背後的知識節點，或診斷學生的迷思。</p></div>
-        <div><span>📝</span><b>教案、學習單</b><p>對準你的教學設計，給出扣合內容的建議。</p></div>
-        <div><span>📸</span><b>課本、習作頁面</b><p>拍照或截圖後上傳「來源」；無法上傳時，用 <a class="vlm-link" href="https://geadau-ux.github.io/vlm-md/" target="_blank" rel="noopener">VLM 轉譯工具（魔法棒）<span aria-hidden="true">↗</span></a> 轉成 md 貼上。</p></div>
-      </div>
-      <div class="focus-tip"><span class="ft-ic">🔍</span><div><b>一次聚焦一件事，回答才會深入</b><p>輸入的範圍太大，AI 的回答容易分散、流於淺碟。建議每次只聚焦<strong>一個概念、一個提問或一個想法</strong>；素材較多時，先圈出這次要討論的那一頁、那一題或那一段。</p></div></div>
-    </div>
+    <p class="gsub-q">先掌握兩個原則，再挑這次要輸入的素材。</p>
+    <div class="focus-tip"><span class="ft-ic">🔍</span><div><b>一次聚焦一件事，回答才會深入</b><p>輸入的範圍太大，AI 的回答容易分散、流於淺碟。建議每次只聚焦<strong>一個概念、一個提問或一個想法</strong>；素材較多時，先圈出這次要討論的那一頁、那一題或那一段。</p></div></div>
     <details class="info-fold">
       <summary><span class="if-title"><span class="if-ic">💡</span><span><b>想讓回覆更貼近你的班級？</b><small>一併提供這些資訊，建議會更精準</small></span></span><span class="fold-btn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
       <div class="ctx">
@@ -1330,7 +1371,17 @@ footer .wrap{max-width:1080px}
         <p id="ctx-text">我教<mark class="t1">國小五年級</mark>，單元是<mark class="t2">分數的加減</mark>。學生<mark class="t3">通分概念不穩固，喜歡動手操作</mark>，希望<mark class="t4">多用生活情境題，加入小組討論提問</mark>。</p>
       </div>
     </details>
-      <nav class="subpager stepnav"><span></span><button type="button" class="sp-next" data-subgo="s2">下一步　步驟 3-2：🔀 選擇輸入方式 →</button></nav>
+    <div id="z-mats">
+      <div class="focus-scale" aria-hidden="true"><span>🎯 範圍小・回答聚焦深入</span><i></i><span>範圍大・回答容易分散 🌫️</span></div>
+      <div class="mats">
+        <div><span>💭</span><b>你自己的想法</b><p>寫下你對某個概念或教法的理解，讓它幫你檢驗。</p></div>
+        <div><span>🧮</span><b>一道題目、學生作答</b><p>找出題目背後的知識節點，或診斷學生的迷思。</p></div>
+        <div><span>📝</span><b>教案、學習單</b><p>對準你的教學設計，給出扣合內容的建議。</p></div>
+        <div><span>📸</span><b>課本、習作頁面</b><p>拍照或截圖後上傳「來源」；無法上傳時，用 <a class="vlm-link" href="https://geadau-ux.github.io/vlm-md/" target="_blank" rel="noopener">VLM 轉譯工具（魔法棒）<span aria-hidden="true">↗</span></a> 轉成 md 貼上。</p></div>
+      </div>
+
+    </div>
+      <nav class="subpager stepnav"><button type="button" class="sp-prev sp-page" data-go="helpers">← 上一頁：🚀 開啟小幫手</button><button type="button" class="sp-next" data-subgo="s2">下一步：3-2 選擇輸入方式 →</button></nav>
     </div>
     <div class="subpanel" id="sp-s2" role="tabpanel" aria-labelledby="st-s2" hidden>
     <h3 class="gsub"><span class="gnum gicon" aria-hidden="true">🔀</span><span class="g-step">步驟 3-2</span>選擇輸入方式</h3>
@@ -1348,19 +1399,19 @@ footer .wrap{max-width:1080px}
         <div class="io">
           <div class="io-in"><span class="io-l">你輸入</span><div class="bubble">異分母分數加法，為什麼一定要先通分？</div></div>
           <div class="io-arrow">⬇ 回你 4 段</div>
-          <div class="reply"><div class="rh">🤖 小幫手</div><div class="rp"><span class="ri">📈</span><b>學習脈絡</b><span class="rs">過去・現在・未來</span></div><div class="rp"><span class="ri">🗂️</span><b>知識節點</b><span class="rs">重點概念與技能</span></div><div class="rp"><span class="ri">🧩</span><b>提問靈感</b><span class="rs">3 層 × 各 5 則</span></div><div class="rp"><span class="ri">🤔</span><b>深度提問</b><span class="rs">真理解・追問</span></div></div>
+          <div class="reply"><div class="rh">🤖 小幫手</div><div class="rp"><span class="ri">📈</span><b>學習脈絡</b><span class="rs">過去・現在・未來</span></div><div class="rp"><span class="ri">🗂️</span><b>知識節點</b><span class="rs">重點概念與技能</span></div><div class="rp"><span class="ri">🧩</span><b>提問靈感</b><span class="rs">3 元素 × 各 5 則</span></div><div class="rp"><span class="ri">🤔</span><b>深度提問</b><span class="rs">真理解・追問</span></div></div>
         </div>
         <details class="more"><summary>看每段的細節</summary><ul class="out">
           <li>📈 <b>學習脈絡與表徵轉化</b>：過去學過、現在正學、未來延伸；並用 Lesh 五種表徵（情境、具體操作物、圖像、口語、符號）舉例</li>
           <li>🗂️ <b>知識節點</b>：列出相關的知識節點與關鍵技能，扣合年級與核心概念</li>
-          <li>🧩 <b>三層次提問靈感</b>：依該素養的三個思考技能元素，每個層次各 5 則</li>
+          <li>🧩 <b>三元素提問靈感</b>：依該素養的三個思考技能元素，每個元素各 5 則（三者並列，沒有高低之分）</li>
           <li>🤔 <b>促進深度思考的提問</b>：檢核真理解或表層認知、數學家式追問、模型的假設與限制</li>
         </ul></details>
         <button type="button" class="zoom-btn" aria-label="放大這個框的內容" title="放大內容"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button>
       </div>
       <div class="mode m2">
         <div class="sit">💡 你有個<b>想法</b>，想確認對不對</div>
-        <div class="mode-h"><span class="mk">2</span><div><b>發表「直述意見」</b><small>句型：「我認為……」「我覺得……」</small></div></div>
+        <div class="mode-h"><span class="mk">2</span><div><b>發表「意見」</b><small>句型：「我認為……」「我覺得……」</small></div></div>
         <div class="gain">🎁 小幫手會幫你：<b>檢驗想法，找出正例與反例</b></div>
         <div class="io">
           <div class="io-in"><span class="io-l">你輸入</span><div class="bubble">我認為通分就是把分母變成一樣。</div></div>
@@ -1374,23 +1425,27 @@ footer .wrap{max-width:1080px}
         <button type="button" class="zoom-btn" aria-label="放大這個框的內容" title="放大內容"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button>
       </div>
       <div class="mode m3">
-        <div class="sit">📄 你手上有一份<b>素材</b></div>
-        <div class="mode-h"><span class="mk">3</span><div><b>輸入／貼上（文字）資料</b><small>直接貼上（Ctrl+V），或輸入主題關鍵字</small></div></div>
+        <div class="sit">📄 你手上有一份<b>教學素材</b></div>
+        <div class="mode-h"><span class="mk">3</span><div><b>提供「資料」</b><small>把素材變成文字，貼上（Ctrl+V）或直接輸入</small></div></div>
         <div class="gain">🎁 小幫手會幫你：<b>對準素材，拆解成教學重點</b></div>
+        <div class="srcs">
+          <div class="src-row ok"><span class="src-h">✅ 可直接貼上或輸入</span><span class="src-l"><i>考題</i><i>講義</i><i>教材文字</i><i>教案、學習單</i><i>單元主題</i><i>概念關鍵字</i></span></div>
+          <div class="src-row pre"><span class="src-h">🪄 不能複製的，先轉譯</span><span class="src-l"><i>照片</i><i>截圖</i><i>掃描檔</i><i>影片畫面</i></span><span class="src-n">先用 <a class="vlm-link" href="https://geadau-ux.github.io/vlm-md/" target="_blank" rel="noopener">VLM 轉譯工具（魔法棒）<span aria-hidden="true">↗</span></a> 做「素材前處理」，轉成 md 文字檔，再貼進對話框。</span></div>
+        </div>
         <div class="io">
-          <div class="io-in"><span class="io-l">你輸入</span><div class="bubble">三年級　除法　有餘數</div><span class="io-or">或貼上課文、教案、題目、<a class="vlm-link" href="https://geadau-ux.github.io/vlm-md/" target="_blank" rel="noopener">VLM 轉譯工具<span aria-hidden="true">↗</span></a> 的 md</span></div>
-          <div class="io-arrow">⬇ 和「提出問題」一樣回你 4 段</div>
-          <div class="reply"><div class="rh">🤖 小幫手</div><div class="rp-tag">🎯 扣合你的素材</div><div class="rp"><span class="ri">📈</span><b>學習脈絡</b><span class="rs">過去・現在・未來</span></div><div class="rp"><span class="ri">🗂️</span><b>知識節點</b><span class="rs">重點概念與技能</span></div><div class="rp"><span class="ri">🧩</span><b>提問靈感</b><span class="rs">3 層 × 各 5 則</span></div><div class="rp"><span class="ri">🤔</span><b>深度提問</b><span class="rs">真理解・追問</span></div></div>
+          <div class="io-in"><span class="io-or">例：輸入「年級＋單元＋概念」關鍵字</span><div class="bubble">三年級　除法　有餘數</div><span class="io-or">也可以整段貼上一道考題、一頁講義或轉譯好的 md</span></div>
+          <div class="io-arrow">⬇ 和提出「問題」一樣回你 4 段</div>
+          <div class="reply"><div class="rh">🤖 小幫手</div><div class="rp-tag">🎯 扣合你的素材</div><div class="rp"><span class="ri">📈</span><b>學習脈絡</b><span class="rs">過去・現在・未來</span></div><div class="rp"><span class="ri">🗂️</span><b>知識節點</b><span class="rs">重點概念與技能</span></div><div class="rp"><span class="ri">🧩</span><b>提問靈感</b><span class="rs">3 元素 × 各 5 則</span></div><div class="rp"><span class="ri">🤔</span><b>深度提問</b><span class="rs">真理解・追問</span></div></div>
         </div>
         <details class="more"><summary>看每段的細節</summary><ul class="out">
-          <li>🔁 <b>回應架構同「提出問題」</b>：學習脈絡與表徵轉化、知識節點、三層次提問靈感（各 5 則）、促進深度思考的提問</li>
+          <li>🔁 <b>回應架構同提出「問題」</b>：學習脈絡與表徵轉化、知識節點、三元素提問靈感（各 5 則）、促進深度思考的提問</li>
           <li>🎯 <b>扣合你的素材</b>：依素材的年級、單元與題目內容展開，而不是泛泛而談</li>
           <li>✂️ <b>素材多時先圈範圍</b>：只貼這次要討論的那一頁、那一題或那一段，回答才會深入</li>
         </ul></details>
         <button type="button" class="zoom-btn" aria-label="放大這個框的內容" title="放大內容"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button>
       </div>
     </div>
-      <nav class="subpager stepnav"><button type="button" class="sp-prev" data-subgo="s1">← 步驟 3-1：準備素材</button><button type="button" class="sp-next" data-subgo="s3">下一步　步驟 4-1：🪜 看懂三個階段 →</button></nav>
+      <nav class="subpager stepnav"><button type="button" class="sp-prev" data-subgo="s1">← 上一步：3-1 準備素材</button><button type="button" class="sp-next" data-subgo="s3">下一步：4-1 看懂三個階段 →</button></nav>
     </div>
     <div class="subpanel" id="sp-s3" role="tabpanel" aria-labelledby="st-s3" hidden>
     <h3 class="gsub"><span class="gnum gicon" aria-hidden="true">🪜</span><span class="g-step">步驟 4-1</span>看懂三個階段<button type="button" class="zoom-btn inline" data-zoom="stages" aria-label="放大「三個階段」" title="放大內容"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button></h3>
@@ -1398,7 +1453,7 @@ footer .wrap{max-width:1080px}
     <ol class="stages" id="z-stages">
       <li class="stage">
         <div class="st-h"><span class="sn stg">第一<br>階段</span><div><b>基本回覆</b><small>從你的提問、意見或素材開始</small></div></div>
-        <p>依你的輸入方式回應（見步驟 3-2），並把概念拆成該素養的三個層次，提供提問靈感讓你挑選。</p>
+        <p>依你的輸入方式回應（見步驟 3-2），並依該素養的三個思考技能元素，提供提問靈感讓你挑選。</p>
         <div class="handoff">文末附上：<b>下一步提示詞</b>（進入第二階段）</div>
       </li>
       <li class="stage">
@@ -1421,17 +1476,17 @@ footer .wrap{max-width:1080px}
         <div class="handoff done">回到課堂：實際試教，再帶著觀察回來對話</div>
       </li>
     </ol>
-    <p class="sub-note">💡 各小幫手的流程相同，但第一階段的<strong>三種提問層次</strong>會換成該素養的三個思考技能元素，例如系統性思維是「找元素 → 找關係 → 建系統」。完整對照請看 <button type="button" class="txt-link" data-go="skills">📖 認識八大素養</button>。</p>
+    <p class="sub-note">💡 各小幫手的流程相同，但第一階段的<strong>提問靈感</strong>，會換成該素養的三個思考技能元素，例如系統性思維是「找元素 → 找關係 → 建系統」。完整對照請看 <button type="button" class="txt-link" data-go="skills">📖 認識八大素養</button>。</p>
     <div class="callout">
       <span class="co-ic" aria-hidden="true">📋</span>
       <div><b>每個階段的文末，都會附上「下一步提示詞」</b><p>提示詞<span class="fill sm">"　"</span>引號裡是預填的建議。送出前先把它改成你自己的判斷，<mark class="hl">這一步就是思考不外包的關鍵</mark>。</p></div>
     </div>
-      <nav class="subpager stepnav"><button type="button" class="sp-prev" data-subgo="s2">← 步驟 3-2：選擇輸入方式</button><button type="button" class="sp-next" data-subgo="s4">下一步　步驟 4-2：🎚️ 調整追問方向 →</button></nav>
+      <nav class="subpager stepnav"><button type="button" class="sp-prev" data-subgo="s2">← 上一步：3-2 選擇輸入方式</button><button type="button" class="sp-next" data-subgo="s4">下一步：4-2 調整追問方向 →</button></nav>
     </div>
     <div class="subpanel" id="sp-s4" role="tabpanel" aria-labelledby="st-s4" hidden>
     <h3 class="gsub"><span class="gnum gicon" aria-hidden="true">🎚️</span><span class="g-step">步驟 4-2</span>調整追問方向</h3>
     <p class="gsub-q">決定下一步往哪裡問，再送出。</p>
-    <p class="lead s4-lead">每段回覆最後，小幫手都替你預填了「下一步往哪裡問」。這一步要做的，是用你的專業判斷<mark class="hl">決定追問的方向</mark>：教什麼內容、用哪種表徵、挑哪個提問層次。具體做法，就是修改下一步提示詞。</p>
+    <p class="lead s4-lead">每段回覆最後，小幫手都替你預填了「下一步往哪裡問」。這一步要做的，是用你的專業判斷<mark class="hl">決定追問的方向</mark>：教什麼內容、用哪種表徵、挑哪個思考技能元素。具體做法，就是修改下一步提示詞。</p>
     <h4 class="an-h">🛠️ 怎麼做：修改下一步提示詞</h4>
     <p class="where-badge">📍 這一步在<b>小幫手（Notebook）</b>裡就能完成，不用離開對話畫面。</p>
     <div class="w4">
@@ -1459,12 +1514,12 @@ footer .wrap{max-width:1080px}
     </div>
 
     <h4 class="an-h">✏️ 引號裡哪些要改？看一個實際範例</h4>
-    <p class="an-ctx">📌 範例來源：「研究與探究」小幫手｜老師用 <b>發表「直述意見」</b>開始｜<b>第一階段結尾</b>給的「進入第二階段」提示詞</p>
+    <p class="an-ctx">📌 範例來源：「研究與探究」小幫手｜老師用 <b>發表「意見」</b>開始｜<b>第一階段結尾</b>給的「進入第二階段」提示詞</p>
     <div class="anno">
       <div class="an-row"><code>➡️我要進入第二階段--進階提問</code><span class="an-n"><span class="pe-tag keep">🔒 建議保留</span>小幫手靠這行判斷階段</span></div>
       <div class="an-row"><code>我想針對的數學內容是"五年級異分母分數的通分與等值分數"，</code><span class="an-n"><span class="pe-tag must">✏️ 必改</span>換成你這次要教的內容</span></div>
       <div class="an-row"><code>數學表徵是"圓形與長方形面積模型至算式符號表徵"，</code><span class="an-n"><span class="pe-tag must">✏️ 必改</span>換成你班上會用的表徵</span></div>
-      <div class="an-row"><code>提問層次是"做試驗"，</code><span class="an-n"><span class="pe-tag must">✏️ 必改</span>從第一階段的三個層次挑一個</span></div>
+      <div class="an-row"><code>提問層次是"做試驗"，</code><span class="an-n"><span class="pe-tag must">✏️ 必改</span>從三個思考技能元素挑一個（提示詞裡稱「提問層次」）</span></div>
       <div class="an-row"><code>提問靈感是"探索正例與反例，驗證……的關係"，</code><span class="an-n"><span class="pe-tag follow">🔗 跟著改</span>貼上你挑中的那一則提問靈感</span></div>
       <div class="an-row"><code>促進思考的面向是：</code><span class="an-n"><span class="pe-tag keep">🔒 建議保留</span></span></div>
       <div class="an-row"><code>"檢核真理解 vs. 表層認知" --/⟪區分算則操作與單位概念⟫/，</code><span class="an-n"><span class="pe-tag opt">✨ 選改</span>⟪ ⟫ 裡可改寫；用不到就整行刪掉</span></div>
@@ -1513,7 +1568,7 @@ footer .wrap{max-width:1080px}
         <div class="pe-acts"><button type="button" class="pe-btn" id="pe-go-edit">回去修改</button><button type="button" class="pe-btn" id="pe-force">仍要複製</button></div>
       </div>
       <div class="pe-doc" id="pe-doc" aria-live="polite"></div>
-      <p class="pe-tip">💡 點一下黃色底線的文字就能直接修改。<b>必改</b>：換成適合你班級的選擇；<b>跟著改</b>：上面的必改換了，這裡也要配合調整；<b>選改</b>：可改寫，也可按「🗑 刪除此行」整行拿掉；<b>建議保留</b>：小幫手靠這些文字辨認階段，盡量不要動。<span class="pe-src">（預設範例：「研究與探究」小幫手｜發表「直述意見」｜第一階段結尾的提示詞）</span></p>
+      <p class="pe-tip">💡 點一下黃色底線的文字就能直接修改。<b>必改</b>：換成適合你班級的選擇；<b>跟著改</b>：上面的必改換了，這裡也要配合調整；<b>選改</b>：可改寫，也可按「🗑 刪除此行」整行拿掉；<b>建議保留</b>：小幫手靠這些文字辨認階段，盡量不要動。<span class="pe-src">（預設範例：「研究與探究」小幫手｜發表「意見」｜第一階段結尾的提示詞）</span></p>
       <p class="pe-toast" id="pe-toast" role="status" aria-live="polite"></p>
     </div>
     <details class="acc ways-acc">
@@ -1547,7 +1602,7 @@ footer .wrap{max-width:1080px}
     </details>
       </div>
     </details>
-      <nav class="subpager stepnav"><button type="button" class="sp-prev" data-subgo="s3">← 步驟 4-1：看懂三個階段</button><button type="button" class="sp-next" data-subgo="s3">↻ 回到步驟 4-1，看下一階段回覆</button></nav>
+      <nav class="subpager stepnav"><button type="button" class="sp-prev" data-subgo="s3">← 上一步：4-1 看懂三個階段</button><button type="button" class="sp-loop" data-subgo="s3">↻ 送出後，回 4-1 看下一階段回覆</button><button type="button" class="sp-next sp-page" data-go="design">下一頁：⚙️ 設計原理 →</button></nav>
     </div>
   </section>
     <nav class="pager"><button type="button" data-go="helpers">← 🚀 開啟小幫手</button><button type="button" class="next" data-go="design">下一頁：⚙️ 設計原理 →</button></nav>
@@ -1651,7 +1706,7 @@ footer .wrap{max-width:1080px}
       </div>
       <div class="lg l2">
         <div class="lg-h"><span class="lg-ic" aria-hidden="true">🚦</span><div><b>判斷規則</b><small>看你怎麼輸入，決定怎麼回</small></div></div>
-        <div class="lg-case"><span class="cs">提出問題或素材</span><span class="ar">➜</span><span>學習脈絡與表徵轉化、知識節點、<b>三層次提問靈感（各 5 則）</b>、促進深度思考的提問</span></div>
+        <div class="lg-case"><span class="cs">提出問題或素材</span><span class="ar">➜</span><span>學習脈絡與表徵轉化、知識節點、<b>三元素提問靈感（各 5 則）</b>、促進深度思考的提問</span></div>
         <div class="lg-case"><span class="cs">「我認為……」</span><span class="ar">➜</span><span><b>理解比對表</b>（吻合的正例／反例或非例／待釐清），再給後設與批判思考提問</span></div>
         <div class="lg-case"><span class="cs">貼上下一步提示詞</span><span class="ar">➜</span><span>辨識你目前在哪一個<b>階段</b>，接著往下走</span></div>
       </div>
@@ -1674,7 +1729,7 @@ footer .wrap{max-width:1080px}
     </div>
     <div class="lg-diff">
       <div class="df same"><b>🧩 五個小幫手共用</b><p>角色與守門原則、判斷規則、三階段接力、排版規範</p></div>
-      <div class="df own"><b>✨ 各素養專屬</b><p>第一階段的<mark class="hl">三層次提問靈感</mark>，換成該素養的三個思考技能元素。例如批判性思考融合 PISA 數學素養觀點：察覺矛盾 → 說理反駁 → 判斷有效性。</p></div>
+      <div class="df own"><b>✨ 各素養專屬</b><p>第一階段的<mark class="hl">三元素提問靈感</mark>，換成該素養的三個思考技能元素。例如批判性思考融合 PISA 數學素養觀點：察覺矛盾 → 說理反駁 → 判斷有效性。</p></div>
     </div>
     </div>
 
@@ -1787,8 +1842,8 @@ footer .wrap{max-width:1080px}
         <p class="bd-h">👇 接著<strong>任選</strong>一種方式輸入（不分先後，可交替使用）</p>
         <div class="bd-opts">
           <div class="bd-opt o1"><span class="mk n1">1</span><div><b>提出「問題」</b><span>以問號結尾的句子</span><em>例：異分母分數加法，為什麼一定要先通分？</em></div></div>
-          <div class="bd-opt o2"><span class="mk n2">2</span><div><b>發表「直述意見」</b><span>以第一人稱說出你的想法</span><em>例：我認為通分就是把分母變成一樣。</em></div></div>
-          <div class="bd-opt o3"><span class="mk n3">3</span><div><b>輸入／貼上（文字）資料</b><span>用 <kbd>Ctrl</kbd>+<kbd>V</kbd>（Mac 為 <kbd>⌘</kbd>+<kbd>V</kbd>）貼上</span><em>例：課文、教案、題目，或 <a class="vlm-link" href="https://geadau-ux.github.io/vlm-md/" target="_blank" rel="noopener">VLM 轉譯工具<span aria-hidden="true">↗</span></a> 產出的 md 內容</em></div></div>
+          <div class="bd-opt o2"><span class="mk n2">2</span><div><b>發表「意見」</b><span>以第一人稱說出你的想法</span><em>例：我認為通分就是把分母變成一樣。</em></div></div>
+          <div class="bd-opt o3"><span class="mk n3">3</span><div><b>提供「資料」</b><span>用 <kbd>Ctrl</kbd>+<kbd>V</kbd>（Mac 為 <kbd>⌘</kbd>+<kbd>V</kbd>）貼上</span><em>例：課文、教案、題目，或 <a class="vlm-link" href="https://geadau-ux.github.io/vlm-md/" target="_blank" rel="noopener">VLM 轉譯工具<span aria-hidden="true">↗</span></a> 產出的 md 內容</em></div></div>
         </div>
         <div class="bd-tips">
           <div class="bd-row"><span class="bd-ic">🎯</span><p><b>一次聚焦一件事</b>：範圍太大，回答容易分散、流於淺碟。請每次只聚焦<mark class="hl">一個概念、一個提問或一個想法</mark>。</p></div>
