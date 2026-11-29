@@ -1034,6 +1034,24 @@ details.pr-r .qt{margin-top:6px}
 .src-l i{font-style:normal;font-size:12.5px;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--mc) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--mc) 30%,var(--line))}
 .src-n{font-size:12.5px;line-height:1.6;color:var(--text)}
 .mode .io-or{text-align:right}
+/* 路線圖 v2：四格步驟條 */
+#p-guide .subtabs{display:none!important}
+.rm2-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px;counter-reset:none}
+.rm2{--rc:var(--c1);position:relative;appearance:none;font:inherit;cursor:pointer;text-align:left;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;
+  border:1.5px solid color-mix(in srgb,var(--rc) 40%,var(--line));background:var(--surface);color:var(--text);transition:background .2s,box-shadow .2s}
+.rm2.n1{--rc:var(--c5)} .rm2.n2{--rc:var(--c1)} .rm2.n3{--rc:var(--c3)} .rm2.n4{--rc:var(--c4)}
+.rm2:hover{background:color-mix(in srgb,var(--rc) 8%,var(--surface))}
+.rm2:not(:last-child)::after{content:"›";position:absolute;right:-8px;top:50%;transform:translateY(-50%);font-size:18px;font-weight:800;color:var(--muted);z-index:1}
+.rm2-n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff;background:color-mix(in srgb,var(--rc) 85%,#000)}
+.rm2-t{display:flex;flex-direction:column;min-width:0;line-height:1.35}
+.rm2-t b{font-size:15px;color:color-mix(in srgb,var(--rc) 75%,var(--text));white-space:nowrap}
+.rm2-t small{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rm2.on{background:color-mix(in srgb,var(--rc) 14%,var(--surface));border-color:var(--rc);box-shadow:0 0 0 3px color-mix(in srgb,var(--rc) 22%,transparent)}
+.rm2-loop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:6px}
+.rm2-loop span{grid-column:3/5;text-align:center;font-size:12.5px;font-weight:700;color:color-mix(in srgb,var(--c3) 75%,var(--text));padding:4px 8px;border:1.5px dashed color-mix(in srgb,var(--c3) 50%,var(--line));border-top:0;border-radius:0 0 12px 12px}
+.rm-h small .txt-link{font-size:inherit}
+.roadmap{position:static}
+@media (max-width:760px){.rm2-grid,.rm2-loop{grid-template-columns:repeat(2,minmax(0,1fr))}.rm2::after{display:none}.rm2-loop span{grid-column:1/-1;border-top:1.5px dashed color-mix(in srgb,var(--c3) 50%,var(--line));border-radius:12px}.rm2-t small{display:none}.rm2-t b{font-size:13.5px}}
 /* Quick chips */
 .quick{margin-top:22px;display:flex;flex-direction:column;align-items:center;gap:10px}
 .quick-h{font-size:14px;font-weight:700;color:var(--primary);letter-spacing:.06em}
@@ -1211,7 +1229,7 @@ footer .wrap{max-width:1080px}
   </div>
   <div class="wrap">
     <nav class="tabs" role="tablist" aria-label="頁面分頁">
-      <button class="tab" role="tab" id="t-home" aria-controls="p-home" data-tab="home" type="button"><span class="tb-n"><span class="tb-e" aria-hidden="true">🏠</span> <span class="tb-l">快速上手</span><span class="tb-s">快速上手</span></span><span class="tb-d">四步驟開始備課</span></button>
+      <button class="tab" role="tab" id="t-home" aria-controls="p-home" data-tab="home" type="button"><span class="tb-n"><span class="tb-e" aria-hidden="true">🏠</span> <span class="tb-l">快速上手</span><span class="tb-s">快速上手</span></span><span class="tb-d">認識四個重點</span></button>
       <button class="tab" role="tab" id="t-skills" aria-controls="p-skills" data-tab="skills" type="button"><span class="tb-n"><span class="tb-e" aria-hidden="true">📖</span> <span class="tb-l">認識八大素養</span><span class="tb-s">認識素養</span></span><span class="tb-d">每項素養的三個思考技能元素</span></button>
       <button class="tab" role="tab" id="t-helpers" aria-controls="p-helpers" data-tab="helpers" type="button"><span class="tb-n"><span class="tb-e" aria-hidden="true">🚀</span> <span class="tb-l">開啟小幫手</span><span class="tb-s">開啟小幫手</span></span><span class="tb-d">選一項素養開始共備</span></button>
       <button class="tab" role="tab" id="t-guide" aria-controls="p-guide" data-tab="guide" type="button"><span class="tb-n"><span class="tb-e" aria-hidden="true">📚</span> <span class="tb-l">輸入與追問</span><span class="tb-s">輸入追問</span></span><span class="tb-d">從提問到追問</span></button>
@@ -1223,15 +1241,15 @@ footer .wrap{max-width:1080px}
 <main class="wrap">
   <aside class="sidenav" aria-label="頁面導覽">
     <div class="sn-h">頁面導覽</div>
-    <button type="button" class="sn-item" data-side="home"><span class="sn-ic" aria-hidden="true">🏠</span><span class="sn-t"><b>快速上手</b><small>四步驟開始備課</small></span></button>
+    <button type="button" class="sn-item" data-side="home"><span class="sn-ic" aria-hidden="true">🏠</span><span class="sn-t"><b>快速上手</b><small>認識四個重點</small></span></button>
     <button type="button" class="sn-item" data-side="skills"><span class="sn-ic" aria-hidden="true">📖</span><span class="sn-t"><b>認識八大素養</b><small>每項素養的三個思考技能元素</small></span></button>
     <button type="button" class="sn-item" data-side="helpers"><span class="sn-ic" aria-hidden="true">🚀</span><span class="sn-t"><b>開啟小幫手</b><small>選一項素養開始共備</small></span></button>
     <button type="button" class="sn-item" data-side="guide"><span class="sn-ic" aria-hidden="true">📚</span><span class="sn-t"><b>輸入與追問</b><small>從提問到追問</small></span></button>
     <div class="sn-subs">
-      <button type="button" class="sn-sub" data-side-sub="s1"><span class="sn-n">3-1</span><span aria-hidden="true">📥</span>準備素材</button>
-      <button type="button" class="sn-sub" data-side-sub="s2"><span class="sn-n">3-2</span><span aria-hidden="true">🔀</span>選擇輸入方式</button>
-      <button type="button" class="sn-sub" data-side-sub="s3"><span class="sn-n">4-1</span><span aria-hidden="true">🪜</span>看懂三個階段</button>
-      <button type="button" class="sn-sub" data-side-sub="s4"><span class="sn-n">4-2</span><span aria-hidden="true">🎚️</span>調整追問方向</button>
+      <button type="button" class="sn-sub" data-side-sub="s1"><span class="sn-n">1</span><span aria-hidden="true">📥</span>準備素材</button>
+      <button type="button" class="sn-sub" data-side-sub="s2"><span class="sn-n">2</span><span aria-hidden="true">🔀</span>選擇輸入方式</button>
+      <button type="button" class="sn-sub" data-side-sub="s3"><span class="sn-n">3</span><span aria-hidden="true">🪜</span>看懂三個階段</button>
+      <button type="button" class="sn-sub" data-side-sub="s4"><span class="sn-n">4</span><span aria-hidden="true">🎚️</span>調整追問方向</button>
     </div>
     <button type="button" class="sn-item" data-side="design"><span class="sn-ic" aria-hidden="true">⚙️</span><span class="sn-t"><b>設計原理</b><small>為什麼這樣回・怎麼自己調</small></span></button>
   </aside>
@@ -1239,21 +1257,21 @@ footer .wrap{max-width:1080px}
   <div class="panel" id="p-home" role="tabpanel" aria-labelledby="t-home">
   <section class="card home" aria-labelledby="home-title">
     <h2 class="big" id="home-title"><span class="ph">讓 AI 陪你，</span><span class="ph">朝八大思考素養備課</span></h2>
-    <p class="lede"><span class="ph">小幫手不給標準答案，</span><span class="ph">只給你下一步的線索；</span><span class="ph"><strong>下一步怎麼問，由你決定</strong>。</span><span class="ph">第一次使用，照下面四個步驟走。</span></p>
-    <div class="flow" aria-label="第一次使用的四個步驟">
-      <button type="button" class="flow-card fc1" data-go="skills"><span class="fc-step">步驟 1</span><span class="fc-ic" aria-hidden="true">📖</span><b>認識八大素養</b><span class="fc-d"><span class="ph">看懂三個思考技能元素，</span><span class="ph">挑 1～2 項來備課。</span></span><em>前往 →</em></button>
+    <p class="lede"><span class="ph">小幫手不給標準答案，</span><span class="ph">只給你下一步的線索；</span><span class="ph"><strong>下一步怎麼問，由你決定</strong>。</span><span class="ph">第一次來，先認識這四個重點。</span></p>
+    <div class="flow" aria-label="四個重點">
+      <button type="button" class="flow-card fc1" data-go="skills"><span class="fc-step">重點一</span><span class="fc-ic" aria-hidden="true">📖</span><b>認識八大素養</b><span class="fc-d"><span class="ph">看懂三個思考技能元素，</span><span class="ph">挑 1～2 項來備課。</span></span><em>前往 →</em></button>
       <span class="flow-arrow" aria-hidden="true">➜</span>
-      <button type="button" class="flow-card fc2" data-go="helpers"><span class="fc-step">步驟 2</span><span class="fc-ic" aria-hidden="true">🚀</span><b>開啟小幫手</b><span class="fc-d"><span class="ph">選一項素養，</span><span class="ph">開啟並勾選來源。</span></span><em>前往 →</em></button>
+      <button type="button" class="flow-card fc2" data-go="helpers"><span class="fc-step">重點二</span><span class="fc-ic" aria-hidden="true">🚀</span><b>開啟小幫手</b><span class="fc-d"><span class="ph">開啟該素養的小幫手，</span><span class="ph">勾選左側來源資料。</span></span><em>前往 →</em></button>
       <span class="flow-arrow" aria-hidden="true">➜</span>
-      <button type="button" class="flow-card fc3" data-go="guide" data-open-sub="s1"><span class="fc-step">步驟 3</span><span class="fc-ic" aria-hidden="true">💬</span><b>輸入素材提問</b><span class="fc-d"><span class="ph">準備素材、選輸入方式，</span><span class="ph">一次聚焦一件事。</span></span><em>前往 →</em></button>
+      <button type="button" class="flow-card fc3" data-go="guide" data-open-sub="s1"><span class="fc-step">重點三</span><span class="fc-ic" aria-hidden="true">💬</span><b>輸入素材提問</b><span class="fc-d"><span class="ph">準備素材、選輸入方式，</span><span class="ph">一次聚焦一件事。</span></span><em>前往 →</em></button>
       <span class="flow-arrow" aria-hidden="true">➜</span>
-      <button type="button" class="flow-card fc4" data-go="guide" data-open-sub="s4"><span class="fc-step">步驟 4</span><span class="fc-ic" aria-hidden="true">🎚️</span><b>調整追問方向</b><span class="fc-d"><span class="ph">看懂回覆，用你的判斷</span><span class="ph">決定下一步往哪裡問。</span></span><em>前往 →</em></button>
+      <button type="button" class="flow-card fc4" data-go="guide" data-open-sub="s4"><span class="fc-step">重點四</span><span class="fc-ic" aria-hidden="true">🎚️</span><b>調整追問方向</b><span class="fc-d"><span class="ph">看懂回覆，用你的判斷</span><span class="ph">決定下一步往哪裡問。</span></span><em>前往 →</em></button>
     </div>
     <p class="why-link">💡 想知道小幫手為什麼不直接給答案、背後怎麼設計？<button type="button" class="txt-link" data-go="design">看 ⚙️ 設計原理 →</button></p>
   </section>
   <section class="quick home-quick" aria-label="快速開啟小幫手">
     <h2 class="big qk-title">從「開啟小幫手」開始今天的共備</h2>
-    <p class="lede qk-lede"><span class="ph">已經認識八大思考素養？</span><span class="ph">點一項素養開啟小幫手，</span><span class="ph">直接進入最關鍵的<b>步驟 3、4</b>。</span></p>
+    <p class="lede qk-lede"><span class="ph">已經認識八大思考素養？</span><span class="ph">點一項素養開啟小幫手，</span><span class="ph">照四個使用步驟，</span><span class="ph"><strong>精進提問、思考不外包</strong>。</span></p>
       <div class="qchips">
         <a class="qchip f2" href="https://notebook.google.com/notebook/8be63ed8-8669-4a4c-8f4a-5effa9eb757d" target="_blank" rel="noopener">🔍 批判性思考 <span aria-hidden="true">↗</span></a>
         <a class="qchip f3" href="https://notebook.google.com/notebook/e5496eef-1f5c-4214-b67c-b94b50592ffb" target="_blank" rel="noopener">💡 創造力 <span aria-hidden="true">↗</span></a>
@@ -1265,7 +1283,7 @@ footer .wrap{max-width:1080px}
         <a class="qchip f4" href="https://notebook.google.com/notebook/43638b02-4f13-4174-b78f-2b5a41831191" target="_blank" rel="noopener">🪞 反思 <span aria-hidden="true">↗</span></a>
       </div>
 
-    <p class="next-key">👉 開啟後：<mark class="hl">輸入素材提問</mark> → <mark class="hl">調整追問方向</mark>，達到<strong>精進提問、思考不外包</strong>的目的。<button type="button" class="txt-link" data-go="guide">看 📚 輸入與追問 →</button></p>
+    <p class="next-key">👉 使用步驟：<mark class="hl">1 準備素材</mark> → <mark class="hl">2 選擇輸入方式</mark> → <mark class="hl">3 看懂三個階段</mark> → <mark class="hl">4 調整追問方向</mark>。<button type="button" class="txt-link" data-go="guide">看 📚 輸入與追問 →</button></p>
   </section>
     <nav class="pager"><button type="button" class="next" data-go="skills">下一頁：📖 認識八大素養 →</button></nav>
   </div>
@@ -1335,27 +1353,18 @@ footer .wrap{max-width:1080px}
     <h2 class="sec-title" id="guide-title"><span class="sec-icon">📚</span><span><span class="ph">輸入素材、選擇方式，</span><span class="ph">一步一步往下追問</span></span></h2>
 
     <div class="roadmap" aria-label="一次完整的對話">
-      <div class="rm-h">🗺️ 四個步驟的全貌<small>本頁說明步驟 3、4；步驟 1、2 在前面的分頁，點任一格可跳轉</small></div>
-      <div class="rm-flow">
-        <button type="button" class="rm pre" data-go="skills"><b>步驟 1</b> 📖 認識八大素養</button><span class="rm-a">→</span>
-        <button type="button" class="rm pre" data-go="helpers"><b>步驟 2</b> 🚀 開啟小幫手</button><span class="rm-a">→</span>
-        <div class="rm-loop rm-g3"><span class="rm-lt">步驟 3：輸入素材提問</span>
-          <div class="rm-lr"><button type="button" class="rm n1" data-subgo="s1">3-1 📥 準備素材</button><span class="rm-a">→</span><button type="button" class="rm n2" data-subgo="s2">3-2 🔀 選擇輸入方式</button></div>
-        </div><span class="rm-a">→</span>
-        <div class="rm-loop"><span class="rm-lt">🔁 步驟 4：調整追問方向（重複三個階段）</span>
-          <div class="rm-lr"><button type="button" class="rm n3" data-subgo="s3">4-1 🪜 看懂三個階段</button><span class="rm-a">⇄</span><button type="button" class="rm n4" data-subgo="s4">4-2 🎚️ 調整追問方向</button></div>
-        </div><span class="rm-a">→</span>
-        <span class="rm end">🏫 回到課堂</span>
-      </div>
+      <div class="rm-h">🗺️ 使用小幫手的四個步驟<small>先 <button type="button" class="txt-link" data-go="helpers">🚀 開啟小幫手</button>，再照順序往下走；點任一步可跳轉</small></div>
+      <div class="rm2-grid"><button type="button" class="rm2 n1" data-subgo="s1"><span class="rm2-n">1</span><span class="rm2-t"><b>📥 準備素材</b><small>想問什麼、帶什麼來</small></span></button><button type="button" class="rm2 n2" data-subgo="s2"><span class="rm2-n">2</span><span class="rm2-t"><b>🔀 選擇輸入方式</b><small>問題・意見・資料</small></span></button><button type="button" class="rm2 n3" data-subgo="s3"><span class="rm2-n">3</span><span class="rm2-t"><b>🪜 看懂三個階段</b><small>每段回覆在做什麼</small></span></button><button type="button" class="rm2 n4" data-subgo="s4"><span class="rm2-n">4</span><span class="rm2-t"><b>🎚️ 調整追問方向</b><small>決定下一步往哪裡問</small></span></button></div>
+      <div class="rm2-loop"><span>↻ 3、4 重複三個階段，完成後 🏫 回到課堂</span></div>
     </div>
-    <div class="subtabs stepper" role="tablist" aria-label="四個步驟">
-      <button type="button" role="tab" class="subtab" id="st-s1" aria-controls="sp-s1" data-sub="s1"><span class="sg" aria-hidden="true">📥</span><span class="st-t"><small>步驟 3-1</small><b>準備素材</b><em>想問什麼、帶什麼來</em></span></button>
-      <button type="button" role="tab" class="subtab" id="st-s2" aria-controls="sp-s2" data-sub="s2"><span class="sg" aria-hidden="true">🔀</span><span class="st-t"><small>步驟 3-2</small><b>選擇輸入方式</b><em>問題・意見・貼資料</em></span></button>
-      <button type="button" role="tab" class="subtab" id="st-s3" aria-controls="sp-s3" data-sub="s3"><span class="sg" aria-hidden="true">🪜</span><span class="st-t"><small>步驟 4-1</small><b>看懂三個階段</b><em>每段回覆在做什麼</em></span></button>
-      <button type="button" role="tab" class="subtab" id="st-s4" aria-controls="sp-s4" data-sub="s4"><span class="sg" aria-hidden="true">🎚️</span><span class="st-t"><small>步驟 4-2</small><b>調整追問方向</b><em>決定下一步往哪裡問</em></span></button>
+    <div class="subtabs stepper" role="tablist" aria-label="使用小幫手的四個步驟">
+      <button type="button" role="tab" class="subtab" id="st-s1" aria-controls="sp-s1" data-sub="s1"><span class="sg" aria-hidden="true">📥</span><span class="st-t"><small>步驟 1</small><b>準備素材</b><em>想問什麼、帶什麼來</em></span></button>
+      <button type="button" role="tab" class="subtab" id="st-s2" aria-controls="sp-s2" data-sub="s2"><span class="sg" aria-hidden="true">🔀</span><span class="st-t"><small>步驟 2</small><b>選擇輸入方式</b><em>問題・意見・貼資料</em></span></button>
+      <button type="button" role="tab" class="subtab" id="st-s3" aria-controls="sp-s3" data-sub="s3"><span class="sg" aria-hidden="true">🪜</span><span class="st-t"><small>步驟 3</small><b>看懂三個階段</b><em>每段回覆在做什麼</em></span></button>
+      <button type="button" role="tab" class="subtab" id="st-s4" aria-controls="sp-s4" data-sub="s4"><span class="sg" aria-hidden="true">🎚️</span><span class="st-t"><small>步驟 4</small><b>調整追問方向</b><em>決定下一步往哪裡問</em></span></button>
     </div>
     <div class="subpanel" id="sp-s1" role="tabpanel" aria-labelledby="st-s1">
-    <h3 class="gsub"><span class="gnum gicon" aria-hidden="true">📥</span><span class="g-step">步驟 3-1</span>準備素材<button type="button" class="zoom-btn inline" data-zoom="mats" aria-label="放大「準備素材」" title="放大內容"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button></h3>
+    <h3 class="gsub"><span class="gnum gicon" aria-hidden="true">📥</span><span class="g-step">步驟 1</span>準備素材<button type="button" class="zoom-btn inline" data-zoom="mats" aria-label="放大「準備素材」" title="放大內容"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button></h3>
     <p class="gsub-q">先掌握兩個原則，再挑這次要輸入的素材。</p>
     <div class="focus-tip"><span class="ft-ic">🔍</span><div><b>一次聚焦一件事，回答才會深入</b><p>輸入的範圍太大，AI 的回答容易分散、流於淺碟。建議每次只聚焦<strong>一個概念、一個提問或一個想法</strong>；素材較多時，先圈出這次要討論的那一頁、那一題或那一段。</p></div></div>
     <details class="info-fold">
@@ -1381,10 +1390,10 @@ footer .wrap{max-width:1080px}
       </div>
 
     </div>
-      <nav class="subpager stepnav"><button type="button" class="sp-prev sp-page" data-go="helpers">← 上一頁：🚀 開啟小幫手</button><button type="button" class="sp-next" data-subgo="s2">下一步：3-2 選擇輸入方式 →</button></nav>
+      <nav class="subpager stepnav"><button type="button" class="sp-prev sp-page" data-go="helpers">← 上一頁：🚀 開啟小幫手</button><button type="button" class="sp-next" data-subgo="s2">下一步：步驟 2 選擇輸入方式 →</button></nav>
     </div>
     <div class="subpanel" id="sp-s2" role="tabpanel" aria-labelledby="st-s2" hidden>
-    <h3 class="gsub"><span class="gnum gicon" aria-hidden="true">🔀</span><span class="g-step">步驟 3-2</span>選擇輸入方式</h3>
+    <h3 class="gsub"><span class="gnum gicon" aria-hidden="true">🔀</span><span class="g-step">步驟 2</span>選擇輸入方式</h3>
     <p class="gsub-q">看你手上有什麼，選一種方式輸入。</p>
     <div class="pick">
       <p class="pick-q">👉 先問自己：<b>我現在手上有的是什麼？</b></p>
@@ -1445,15 +1454,15 @@ footer .wrap{max-width:1080px}
         <button type="button" class="zoom-btn" aria-label="放大這個框的內容" title="放大內容"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button>
       </div>
     </div>
-      <nav class="subpager stepnav"><button type="button" class="sp-prev" data-subgo="s1">← 上一步：3-1 準備素材</button><button type="button" class="sp-next" data-subgo="s3">下一步：4-1 看懂三個階段 →</button></nav>
+      <nav class="subpager stepnav"><button type="button" class="sp-prev" data-subgo="s1">← 上一步：步驟 1 準備素材</button><button type="button" class="sp-next" data-subgo="s3">下一步：步驟 3 看懂三個階段 →</button></nav>
     </div>
     <div class="subpanel" id="sp-s3" role="tabpanel" aria-labelledby="st-s3" hidden>
-    <h3 class="gsub"><span class="gnum gicon" aria-hidden="true">🪜</span><span class="g-step">步驟 4-1</span>看懂三個階段<button type="button" class="zoom-btn inline" data-zoom="stages" aria-label="放大「三個階段」" title="放大內容"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button></h3>
+    <h3 class="gsub"><span class="gnum gicon" aria-hidden="true">🪜</span><span class="g-step">步驟 3</span>看懂三個階段<button type="button" class="zoom-btn inline" data-zoom="stages" aria-label="放大「三個階段」" title="放大內容"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button></h3>
     <p class="gsub-q">每段回覆在做什麼？你現在在哪一個階段？</p>
     <ol class="stages" id="z-stages">
       <li class="stage">
         <div class="st-h"><span class="sn stg">第一<br>階段</span><div><b>基本回覆</b><small>從你的提問、意見或素材開始</small></div></div>
-        <p>依你的輸入方式回應（見步驟 3-2），並依該素養的三個思考技能元素，提供提問靈感讓你挑選。</p>
+        <p>依你的輸入方式回應（見步驟 2），並依該素養的三個思考技能元素，提供提問靈感讓你挑選。</p>
         <div class="handoff">文末附上：<b>下一步提示詞</b>（進入第二階段）</div>
       </li>
       <li class="stage">
@@ -1481,10 +1490,10 @@ footer .wrap{max-width:1080px}
       <span class="co-ic" aria-hidden="true">📋</span>
       <div><b>每個階段的文末，都會附上「下一步提示詞」</b><p>提示詞<span class="fill sm">"　"</span>引號裡是預填的建議。送出前先把它改成你自己的判斷，<mark class="hl">這一步就是思考不外包的關鍵</mark>。</p></div>
     </div>
-      <nav class="subpager stepnav"><button type="button" class="sp-prev" data-subgo="s2">← 上一步：3-2 選擇輸入方式</button><button type="button" class="sp-next" data-subgo="s4">下一步：4-2 調整追問方向 →</button></nav>
+      <nav class="subpager stepnav"><button type="button" class="sp-prev" data-subgo="s2">← 上一步：步驟 2 選擇輸入方式</button><button type="button" class="sp-next" data-subgo="s4">下一步：步驟 4 調整追問方向 →</button></nav>
     </div>
     <div class="subpanel" id="sp-s4" role="tabpanel" aria-labelledby="st-s4" hidden>
-    <h3 class="gsub"><span class="gnum gicon" aria-hidden="true">🎚️</span><span class="g-step">步驟 4-2</span>調整追問方向</h3>
+    <h3 class="gsub"><span class="gnum gicon" aria-hidden="true">🎚️</span><span class="g-step">步驟 4</span>調整追問方向</h3>
     <p class="gsub-q">決定下一步往哪裡問，再送出。</p>
     <p class="lead s4-lead">每段回覆最後，小幫手都替你預填了「下一步往哪裡問」。這一步要做的，是用你的專業判斷<mark class="hl">決定追問的方向</mark>：教什麼內容、用哪種表徵、挑哪個思考技能元素。具體做法，就是修改下一步提示詞。</p>
     <h4 class="an-h">🛠️ 怎麼做：修改下一步提示詞</h4>
@@ -1602,7 +1611,7 @@ footer .wrap{max-width:1080px}
     </details>
       </div>
     </details>
-      <nav class="subpager stepnav"><button type="button" class="sp-prev" data-subgo="s3">← 上一步：4-1 看懂三個階段</button><button type="button" class="sp-loop" data-subgo="s3">↻ 送出後，回 4-1 看下一階段回覆</button><button type="button" class="sp-next sp-page" data-go="design">下一頁：⚙️ 設計原理 →</button></nav>
+      <nav class="subpager stepnav"><button type="button" class="sp-prev" data-subgo="s3">← 上一步：步驟 3 看懂三個階段</button><button type="button" class="sp-loop" data-subgo="s3">↻ 送出後，回步驟 3 看下一階段回覆</button><button type="button" class="sp-next sp-page" data-go="design">下一頁：⚙️ 設計原理 →</button></nav>
     </div>
   </section>
     <nav class="pager"><button type="button" data-go="helpers">← 🚀 開啟小幫手</button><button type="button" class="next" data-go="design">下一頁：⚙️ 設計原理 →</button></nav>
@@ -1715,7 +1724,7 @@ footer .wrap{max-width:1080px}
         <ul>
           <li><b>預填不留白</b>：依前一段的年級、單元與核心概念，把引號裡填成具體內容</li>
           <li><b>方便複製</b>：放進可一鍵複製的區塊，並提醒「送出前依教學現場微調」</li>
-          <li><b>三階段各回什麼</b>：見「輸入與追問」步驟 4-1</li>
+          <li><b>三階段各回什麼</b>：見「輸入與追問」步驟 3</li>
         </ul>
       </div>
       <div class="lg l4">
@@ -2157,7 +2166,7 @@ footer .wrap{max-width:1080px}
     var st=document.querySelector('.subtab[aria-selected="true"]'); var k=st?st.dataset.sub:'s1';
     side.querySelectorAll('[data-side-sub]').forEach(function(b){ b.classList.toggle('on',b.dataset.sideSub===k); });
     subsBox.classList.toggle('dim',n!=='guide');
-    document.querySelectorAll('.roadmap .rm[data-subgo]').forEach(function(b){ b.classList.toggle('on',b.dataset.subgo===k); });
+    document.querySelectorAll('.roadmap [data-subgo]').forEach(function(b){ b.classList.toggle('on',b.dataset.subgo===k); });
   }
   side.querySelectorAll('[data-side]').forEach(function(b){ b.addEventListener('click',function(){ document.getElementById('t-'+b.dataset.side).click(); }); });
   side.querySelectorAll('[data-side-sub]').forEach(function(b){ b.addEventListener('click',function(){
